@@ -38,18 +38,17 @@ public partial class MainViewModel : ViewModelBase
         
         bool isSomethingWrong = isEmailEmpty || isPasswordEmpty || isInvalidEmail || isInvalidPassword;
         
+        ErrorMessageEmail = string.Empty;
+        ErrorMessagePassword = string.Empty;
         
-        if (isEmailEmpty) { ErrorMessageEmail = "Ingresa un Email no Vacio";}
-        if (isEmailEmpty) { ErrorMessagePassword = "Ingresa un Password no Vacio";}
+        if (isInvalidEmail) { ErrorMessageEmail = "Ingresa un Email válido.";}
+        if (isInvalidPassword) { ErrorMessagePassword = "Ingresa un Password válido.";}
         
-        if (isInvalidEmail) { ErrorMessageEmail = "Ingresa un Email valido";}
-        if (isInvalidPassword) { ErrorMessagePassword = "Ingresa un Password valido";}
-        
+        if (isEmailEmpty) { ErrorMessageEmail = "Ingresa un Email no vacío.";}
+        if (isPasswordEmpty) { ErrorMessagePassword = "Ingresa un Password no vacío.";}
         
         if (isSomethingWrong) {return;}
         
-        ErrorMessageEmail = string.Empty;
-        ErrorMessagePassword = string.Empty;
         CurrentView = new MenuView();
     }
 }
