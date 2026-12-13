@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace FrutyPack.Views;
 
-public partial class LoginWindow : UserControl
+public partial class LoginView : UserControl
 {
-    public LoginWindow()
+    public LoginView()
     {
         InitializeComponent();
     }
