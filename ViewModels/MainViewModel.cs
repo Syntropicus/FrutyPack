@@ -28,15 +28,19 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void EnterMenu()
     {
+        bool
+            isEmailEmpty = string.IsNullOrWhiteSpace(_email),
+            isPasswordEmpty = string.IsNullOrWhiteSpace(_password),
+            isValidEmail = Regex.IsMatch(_email, RegexValidations.Email),
+            isValidPassword = Regex.IsMatch(_password, RegexValidations.Password);
         
-        if (string.IsNullOrWhiteSpace(_email) || string.IsNullOrWhiteSpace(_password))
+        if (isEmailEmpty || isPasswordEmpty)
         {
             ErrorMessage = "Ingresa un email y/o password no vacíos.";
             return;
         }
         
-        if (!Regex.IsMatch(_email, RegexValidations.Email) || 
-            !Regex.IsMatch(_password, RegexValidations.Password))
+        if (!isValidEmail || !isValidPassword)
         {
             ErrorMessage = "Ingrese un email y/o password válidos.";
             return;
