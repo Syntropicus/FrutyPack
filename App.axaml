@@ -11,7 +11,7 @@
         <SolidColorBrush x:Key="Crema">#FFFDF5</SolidColorBrush>
         <SolidColorBrush x:Key="Blanco">#FFFFFF</SolidColorBrush>
         <SolidColorBrush x:Key="Cacao">#3B2820</SolidColorBrush>
-
+        
         <!-- Rol Administrador (Manzana Roja) -->
         <SolidColorBrush x:Key="Rojo">#E53946</SolidColorBrush>
         <SolidColorBrush x:Key="RojoPastel">#FFE5E8</SolidColorBrush>

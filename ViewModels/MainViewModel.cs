@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FrutyPack.Views;
@@ -6,6 +7,7 @@ namespace FrutyPack.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    
     [ObservableProperty]
     private string _email = string.Empty;
     
@@ -26,13 +28,21 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void EnterMenu()
     {
+        
         if (string.IsNullOrWhiteSpace(_email) || string.IsNullOrWhiteSpace(_password))
         {
-            _errorMessage = "Ingresa un email y/0 password no vacios.";
+            ErrorMessage = "Ingresa un email y/o password no vacíos.";
             return;
         }
         
-        _errorMessage = string.Empty;
+        if (!Regex.IsMatch(_email, RegexValidations.Email) || 
+            !Regex.IsMatch(_password, RegexValidations.Password))
+        {
+            ErrorMessage = "Ingrese un email y/o password válidos.";
+            return;
+        }
+        
+        ErrorMessage = string.Empty;
         CurrentView = new MenuView();
     }
 }
