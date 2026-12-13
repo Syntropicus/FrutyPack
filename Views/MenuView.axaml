@@ -4,10 +4,23 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:FrutyPack.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="FrutyPack.Views.MenuView">
-    
-    <Grid>
-        <TextBlock Text="Pantalla de Menus"/>
-    </Grid>
+             x:Class="FrutyPack.Views.MenuView"
+             x:DataType="vm:MainViewModel" >
+    <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top"
+                    Margin="8"
+                    HorizontalAlignment="Center">
+            <TextBlock Text="Email:"
+                       TextAlignment="Center"
+                       VerticalAlignment="Top"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+        
+        <TextBlock Text="{Binding Email}"
+                   TextAlignment="Center"
+                   VerticalAlignment="Top"
+                   HorizontalAlignment="Center"/>
+    </DockPanel> 
+
     
 </UserControl>

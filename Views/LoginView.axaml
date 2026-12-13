@@ -5,6 +5,7 @@
              x:DataType="vm:MainViewModel">
     
     <!-- Dentro de ControlUser: Solo puede existir un unico tipo de HIJO -->
+    
     <StackPanel HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Spacing="12"
@@ -21,7 +22,7 @@
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center" />
         
-        <TextBlock Text="Binding ErrorMessage"
+        <TextBlock Text="{Binding ErrorMessage}"
                    TextWrapping="Wrap" />
     </StackPanel>
 </UserControl>

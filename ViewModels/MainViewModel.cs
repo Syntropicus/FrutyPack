@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FrutyPack.Views;
 
 namespace FrutyPack.ViewModels;
 
@@ -32,6 +33,6 @@ public partial class MainViewModel : ViewModelBase
         }
         
         _errorMessage = string.Empty;
-        CurrentView = new MenuViewModel(_email.Trim());
+        CurrentView = new MenuView();
     }
 }
