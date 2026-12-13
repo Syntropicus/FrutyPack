@@ -4,8 +4,8 @@ using Avalonia.Markup.Xaml;
 
 namespace FrutyPack.Views;
 
-public partial class LandingWindow : UserControl {
-    public LandingWindow() {
+public partial class MenuView : UserControl {
+    public MenuView() {
         InitializeComponent();
     }
 }
