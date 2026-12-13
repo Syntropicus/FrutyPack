@@ -15,7 +15,10 @@ public partial class MainViewModel : ViewModelBase
     private string _password  = string.Empty;
     
     [ObservableProperty]
-    private string _errorMessage = string.Empty;
+    private string _errorMessageEmail = string.Empty;
+    
+    [ObservableProperty]
+    private string _errorMessagePassword = string.Empty;
 
     [ObservableProperty]
     private object _currentView;
@@ -28,25 +31,25 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void EnterMenu()
     {
-        bool
-            isEmailEmpty = string.IsNullOrWhiteSpace(_email),
-            isPasswordEmpty = string.IsNullOrWhiteSpace(_password),
-            isValidEmail = Regex.IsMatch(_email, RegexValidations.Email),
-            isValidPassword = Regex.IsMatch(_password, RegexValidations.Password);
+        bool isEmailEmpty = string.IsNullOrWhiteSpace(_email);
+        bool isPasswordEmpty = string.IsNullOrWhiteSpace(_password);
+        bool isInvalidEmail = !Regex.IsMatch(_email, RegexValidations.Email);
+        bool isInvalidPassword = !Regex.IsMatch(_password, RegexValidations.Password);
         
-        if (isEmailEmpty || isPasswordEmpty)
-        {
-            ErrorMessage = "Ingresa un email y/o password no vacíos.";
-            return;
-        }
+        bool isSomethingWrong = isEmailEmpty || isPasswordEmpty || isInvalidEmail || isInvalidPassword;
         
-        if (!isValidEmail || !isValidPassword)
-        {
-            ErrorMessage = "Ingrese un email y/o password válidos.";
-            return;
-        }
         
-        ErrorMessage = string.Empty;
+        if (isEmailEmpty) { ErrorMessageEmail = "Ingresa un Email no Vacio";}
+        if (isEmailEmpty) { ErrorMessagePassword = "Ingresa un Password no Vacio";}
+        
+        if (isInvalidEmail) { ErrorMessageEmail = "Ingresa un Email valido";}
+        if (isInvalidPassword) { ErrorMessagePassword = "Ingresa un Password valido";}
+        
+        
+        if (isSomethingWrong) {return;}
+        
+        ErrorMessageEmail = string.Empty;
+        ErrorMessagePassword = string.Empty;
         CurrentView = new MenuView();
     }
 }

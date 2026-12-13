@@ -22,7 +22,7 @@
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center" />
         
-        <TextBlock Text="{Binding ErrorMessage}"
+        <TextBlock Text="{Binding ErrorMessageEmail}"
                    TextWrapping="Wrap" />
     </StackPanel>
 </UserControl>
