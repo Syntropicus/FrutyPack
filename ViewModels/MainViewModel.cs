@@ -53,9 +53,6 @@ public partial class MainViewModel : ViewModelBase
         
         if (isSomethingWrong) {return;}
         
-        AddUser(1, _email, _password, "Cachitopro", 0);
-        AddUser(2, _email, _password, "Cachitopro", 0);
-        AddUser(3, _email, _password, "Cachitopro", 0);
         CurrentView = new MenuView();
         
     }
@@ -68,7 +65,10 @@ public partial class MainViewModel : ViewModelBase
             CurrentView = new UsersView();
             return;
         }
-
+        UsersList.Clear();
+        AddUser(1, _email, _password, "Cachitopro", 0);
+        AddUser(2, _email, _password, "Cachitopro", 0);
+        AddUser(3, _email, _password, "Cachitopro", 0);
         CurrentView = new UsersAdminView();
     }
     
