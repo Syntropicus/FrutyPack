@@ -33,8 +33,7 @@
 
                 <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
                 <Style Selector="DataGridCell">
-                    <Setter Property="Background" Value="{StaticResource Blanco}" />
-                    <Setter Property="Foreground" Value="{StaticResource Cacao}" />
+                    <Setter Property="Foreground" Value="{StaticResource Blanco}" />
                 </Style>
             </DataGrid.Styles>
             

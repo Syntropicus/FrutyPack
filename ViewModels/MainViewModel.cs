@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -25,6 +26,9 @@ public partial class MainViewModel : ViewModelBase
     private object _currentView;
     
     public ObservableCollection<User> UsersList { get; } = new();
+    public ObservableCollection<Fruit> FruitsList { get; } = new();
+    public ObservableCollection<Transaction> TransactionsList { get; } = new();
+
     
     public MainViewModel()
     {
@@ -66,10 +70,23 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
         UsersList.Clear();
-        AddUser(1, _email, _password, "Cachitopro", 0);
-        AddUser(2, _email, _password, "Cachitopro", 0);
-        AddUser(3, _email, _password, "Cachitopro", 0);
+        AddUser(1, Email, Password, "Cachitopro", 0);
+        AddUser(2, Email, Password, "Cachitopro", 0);
+        AddUser(3, Email, Password, "Cachitopro", 0);
         CurrentView = new UsersAdminView();
+    }
+    
+    [RelayCommand]
+    private void AccessTransactions() {
+        
+        TransactionsList.Clear();
+        AddTransaction(1, 1000.0f,
+            new DateOnly(2026,12,13),
+            new TimeOnly(2,23,10));
+        AddTransaction(1, -3299.0f,
+            new DateOnly(2026,12,13),
+            new TimeOnly(7,7,7));
+        CurrentView = new TransactionsView();
     }
     
     // [ MANEJO DE USUARIOS ]
@@ -80,6 +97,26 @@ public partial class MainViewModel : ViewModelBase
             Contraseña = password,
             Usuario = username,
             Administrador = admin
+        });
+    }
+    
+    // [ MANEJO DE FRUTAS ]
+    public void AddFruit(int id, string nombre, int existencias, float precio) {
+        FruitsList.Add(new Fruit() {
+            Id_Fruta = id,
+            Nombre_Fruta = nombre,
+            Existencias = existencias,
+            Precio_Caja = precio
+        });
+    }
+    
+    // [ MANEJO DE TRANSACCIONES ]
+    public void AddTransaction(int id, float dinero, DateOnly fecha, TimeOnly hora) {
+        TransactionsList.Add(new Transaction() {
+            Id_Transaccion = id,
+            Cantidad = dinero,
+            Fecha = fecha,
+            Hora = hora
         });
     }
 }
