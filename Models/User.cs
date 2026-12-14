@@ -1,0 +1,9 @@
+namespace FrutyPack;
+
+public class User {
+    public int Id_Usuario { get; set; }
+    public string Correo { get; set; } = string.Empty;
+    public string Contraseña { get; set; } = string.Empty;
+    public string Usuario { get; set; } = string.Empty;
+    public byte Administrador { get; set; }
+}

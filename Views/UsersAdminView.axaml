@@ -1,10 +1,33 @@
-<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <!-- Add Controls for Previewer Here -->
-        </Border>
-    </Design.PreviewWith>
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FrutyPack.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FrutyPack.Views.UsersAdminView"
+             x:DataType="vm:MainViewModel">
 
-    <!-- Add Styles Here -->
-</Styles>
+    <Grid RowDefinitions="Auto,*" Margin="12">
+        <TextBlock Grid.Row="0"
+                   Text="Usuarios Registrados"
+                   HorizontalAlignment="Center"
+                   Margin="8"
+                   FontWeight="Bold"
+                   FontSize="20" />
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding UsersList}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id_Usuario" Binding="{Binding Id_Usuario}" Width="*" />
+                <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*" />
+                <DataGridTextColumn Header="Usuario" Binding="{Binding Usuario}" Width="*" />
+                <DataGridTextColumn Header="Administrador" Binding="{Binding Administrador}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

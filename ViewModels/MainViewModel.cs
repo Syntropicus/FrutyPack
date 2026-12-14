@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -22,12 +23,14 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty]
     private object _currentView;
-
+    
+    public ObservableCollection<User> UsersList { get; } = new();
+    
     public MainViewModel()
     {
         _currentView = this;
     }
-    
+    // [ COMANDOS PARA NAVEGAR ENTRE VENTANAS ]
     [RelayCommand]
     private void EnterMenu()
     {
@@ -50,6 +53,31 @@ public partial class MainViewModel : ViewModelBase
         
         if (isSomethingWrong) {return;}
         
+        AddUser(1, _email, _password, "Cachitopro", 0);
         CurrentView = new MenuView();
+        
+    }
+
+    [RelayCommand]
+    private void AccessUsers() {
+        bool admin = true;
+        
+        if (!admin) {
+            CurrentView = new UsersView();
+            return;
+        }
+
+        CurrentView = new UsersAdminView();
+    }
+    
+    // [ MANEJO DE USUARIOS ]
+    public void AddUser(int id, string email, string password, string username, byte admin) {
+        UsersList.Add(new User() {
+            Id_Usuario = id,
+            Correo = email,
+            Contraseña = password,
+            Usuario = username,
+            Administrador = admin
+        });
     }
 }

@@ -3,9 +3,9 @@
              x:Class="FrutyPack.App"
              xmlns:vm="using:FrutyPack.ViewModels"
              xmlns:views="using:FrutyPack.Views"
-             RequestedThemeVariant="Default">
+             RequestedThemeVariant="Default"
+             >
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-             
     <Application.Resources>
         <!-- Colores base y tipografia -->
         <SolidColorBrush x:Key="Crema">#FFFDF5</SolidColorBrush>
@@ -32,5 +32,6 @@
 
     <Application.Styles>
         <Fluent2Theme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
     </Application.Styles>
 </Application>
