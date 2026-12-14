@@ -33,6 +33,7 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel()
     {
         _currentView = this;
+        CurrentView = new MenuView();
     }
     // [ COMANDOS PARA NAVEGAR ENTRE VENTANAS ]
     [RelayCommand]
@@ -89,12 +90,46 @@ public partial class MainViewModel : ViewModelBase
         CurrentView = new TransactionsView();
     }
     
+    [RelayCommand]
+    private void AccessFruits() {
+        
+        FruitsList.Clear();
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        AddFruit(1, "Manzana", 10, 100.0f);
+        AddFruit(2, "Manzene", 32, 100.0f);
+        AddFruit(3, "Mandarina", 0, 200.0f);
+        CurrentView = new FruitsView();
+    }
+    
     // [ MANEJO DE USUARIOS ]
     public void AddUser(int id, string email, string password, string username, byte admin) {
         UsersList.Add(new User() {
             Id_Usuario = id,
             Correo = email,
-            Contraseña = password,
+            PasswordHash = password,
             Usuario = username,
             Administrador = admin
         });

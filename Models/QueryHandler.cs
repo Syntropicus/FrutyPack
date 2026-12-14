@@ -6,7 +6,14 @@ using Microsoft.Data.SqlClient;
 
 public class QueryHandler
 {
-    
+    private static string ConnectionString =>
+        "Server=db86921.public.databaseasp.net;" +
+        "Database=db86921;" +
+        "User Id=db86921;" +
+        "Password=z-5QK2p_@tF6;" +
+        "Encrypt=True;" +
+        "TrustServerCertificate=True;" +
+        "MultipleActiveResultSets=True;";
     private static string LoginQuery => "SELECT * FROM Usuarios WHERE Correo = {email} AND Contraseña = {password} ";
     
     public static bool LoginHandler(string email, string password)
@@ -25,4 +32,5 @@ public class QueryHandler
         
         return true;
     }
+    
 }
