@@ -35,6 +35,7 @@ public partial class MainViewModel : ViewModelBase
         bool isPasswordEmpty = string.IsNullOrWhiteSpace(_password);
         bool isInvalidEmail = !Regex.IsMatch(_email, RegexValidations.Email);
         bool isInvalidPassword = !Regex.IsMatch(_password, RegexValidations.Password);
+        bool isNotFound;
         
         bool isSomethingWrong = isEmailEmpty || isPasswordEmpty || isInvalidEmail || isInvalidPassword;
         
