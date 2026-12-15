@@ -38,7 +38,7 @@
             </DataGrid.Styles>
             
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Id_Usuario" Binding="{Binding IdUsuario}" Width="*"  />
+                <DataGridTextColumn Header="Id_Usuario" Binding="{Binding Id_Usuario}" Width="*"  />
                 <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*" />
                 <DataGridTextColumn Header="Usuario" Binding="{Binding Usuario}" Width="*" />
                 <DataGridTextColumn Header="Administrador" Binding="{Binding Administrador}" Width="*" />
