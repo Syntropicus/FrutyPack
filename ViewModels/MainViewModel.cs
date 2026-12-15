@@ -15,7 +15,8 @@ namespace FrutyPack.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private readonly AuthService? _authService;
-
+    private readonly CancellationTokenSource _cts = new();
+    
     [ObservableProperty]
     private string _email = string.Empty;
 
@@ -34,22 +35,35 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private object _currentView;
 
+    [ObservableProperty]
+    private string _draftMail;
+    
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Fruit> FruitsList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
-
+    public ObservableCollection<string> MailInbox { get; } = new();
+    
     public MainViewModel()
     {
+        IniciarEscuchaBuzon();
         _currentView = new LoginView();
+        Email = "cachitosatanico777@gmail.com";
         CurrentView = new MenuView();
     }
 
     public MainViewModel(AuthService authService)
     {
+        IniciarEscuchaBuzon();
         _authService = authService ?? throw new ArgumentNullException(nameof(authService));
         _currentView = new LoginView();
     }
-
+    
+    private void IniciarEscuchaBuzon()
+    {
+        var listener = new BuzonSocketListener("127.0.0.1", 8081, MailInbox);
+        _ = listener.EscucharAsync(_cts.Token);
+    }
+    
     [RelayCommand]
     private async Task EnterMenuAsync(CancellationToken cancellationToken = default)
     {
@@ -113,7 +127,8 @@ public partial class MainViewModel : ViewModelBase
     private void AccessMail() => CurrentView = new MailView();
 
     [RelayCommand]
-    private async Task SendMail(string msj) {
-        await MailSender.SendMessage(Email, msj);
+    private async Task SendMail() {
+        if (DraftMail == string.Empty || DraftMail.IsWhiteSpace()) return;
+        await MailSender.SendMessage(Email, DraftMail);
     }
 }

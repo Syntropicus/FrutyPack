@@ -26,6 +26,7 @@
 
     <ItemGroup>
       <Folder Include="Data\" />
+      <Folder Include="ImboxJson\" />
       <Folder Include="PythonFiles\.venv\Include\" />
     </ItemGroup>
 
@@ -800,5 +801,9 @@
       <Content Include="PythonFiles\.venv\Scripts\python3.exe" />
       <Content Include="PythonFiles\.venv\Scripts\pythonw.exe" />
       <Content Include="PythonFiles\.venv\Scripts\venvlauncher.exe" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\CRUD.SoapServer\CRUD.SoapServer.csproj" />
     </ItemGroup>
 </Project>

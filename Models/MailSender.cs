@@ -1,20 +1,22 @@
 using System;
+using System.IO;
 using System.Net.Sockets;
-using System.Runtime.InteropServices.Swift;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace FrutyPack.Models;
 
-public class MailSender {
-
+public class MailSender { 
+    
     public static async Task SendMessage(string correo, string mensaje) {
+        
         string host = "127.0.0.1";
         int port = 8080;
         var now = DateTime.Now;
         var info = new {
-            mail = $"{correo}",
+            correo = $"{correo}",
             mensaje = $"{mensaje}",
             fecha = now.ToString("yyyy-MM-dd"),
             hora = now.ToString("HH:mm:ss")

@@ -7,7 +7,7 @@
              x:Class="FrutyPack.Views.MailView"
              x:DataType="vm:MainViewModel">
 
-    <Grid RowDefinitions="Auto,*" Margin="12">
+    <Grid RowDefinitions="Auto,*,*" Margin="12">
         <TextBlock Grid.Row="0"
                    Text="Buzón de Mensajes"
                    HorizontalAlignment="Center"
@@ -16,7 +16,7 @@
                    FontSize="20" />
 
         <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding TransactionsList}"
+                  ItemsSource="{Binding MailInbox}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   GridLinesVisibility="All"
@@ -29,7 +29,9 @@
                     <Setter Property="Background" Value="{StaticResource Verde}" />
                     <Setter Property="Foreground" Value="{StaticResource VerdePastel}" />
                     <Setter Property="FontWeight" Value="SemiBold" />
-                    <Setter Property="HorizontalAlignment" Value="Center" />
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
                 </Style>
 
                 <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
@@ -39,9 +41,40 @@
             </DataGrid.Styles>
             
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Mensajes" Binding="{Binding Id_Transaccion}" Width="*"  />
+                <DataGridTextColumn Header="Mensajes" Width="*"  
+                                    Binding="{Binding}"/>
             </DataGrid.Columns>
             
         </DataGrid>
+        
+        <StackPanel Grid.Row="2"
+                    Margin="6">
+            <Border
+                Background="{DynamicResource Cacao}"
+                Height="32"
+                VerticalAlignment="Center"
+                Margin="16">
+                <TextBlock HorizontalAlignment="Center"
+                           Text = "Enviar mensaje:"
+                           Foreground="{DynamicResource Crema}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="8"
+                />
+            </Border>
+
+            <TextBox HorizontalAlignment="Center"
+                       PlaceholderText = "Mensaje"
+                       Margin="8"
+                       Text="{Binding DraftMail, Mode = TwoWay}"
+            />
+            <Button HorizontalAlignment="Center"
+                     Content = "Enviar"
+                     Margin="8"
+                     Command="{Binding SendMailCommand}"
+            />
+        </StackPanel>
+        
     </Grid>
 </UserControl>
