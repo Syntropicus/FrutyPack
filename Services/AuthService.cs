@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Security.Cryptography;
+using System.Threading;
+using System.Threading.Tasks;
 using FrutyPack.Data;
+using FrutyPack.Models;
 
 namespace FrutyPack.Services;
 
@@ -15,8 +18,23 @@ public sealed class AuthService
 
     public AuthService(UserRepository userRepository)
     {
-        _userRepository = userRepository 
-                          ?? throw new ArgumentNullException(nameof(userRepository));
+        _userRepository = userRepository ??
+                          throw new ArgumentNullException(nameof(userRepository));
+    }
+
+    public async Task<bool> AuthenticateAsync(
+        string email,
+        string password,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            return false;
+        
+        UserAuth? user = await _userRepository.GetByEmailAsync(email, cancellationToken);
+        if (user == null)
+            return false;
+        
+        return VerifyPassword(password, user.PasswordHash);
     }
 
     public static string HashPassword(string password)
@@ -37,7 +55,8 @@ public sealed class AuthService
 
     public static bool VerifyPassword(string password, string storedHash)
     {
-        if (string.IsNullOrEmpty(password)) return false;
+        if (string.IsNullOrEmpty(password))
+            return false;
         
         if(!TryParseStoredHash(storedHash, out int iterations, out byte[] salt, out byte[] expectedHash))
             return false;
@@ -82,8 +101,7 @@ public sealed class AuthService
         if (!int.TryParse(parts[0], out int parsedIterations)) 
             return false;
 
-        bool isWithinRange = parsedIterations is > 0 and <= MaxParsedIterations;
-        if (!isWithinRange) 
+        if (parsedIterations is <= 0 or > MaxParsedIterations) 
             return false;
         
         try

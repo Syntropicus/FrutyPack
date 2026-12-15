@@ -1,4 +1,4 @@
-namespace FrutyPack;
+namespace FrutyPack.Models;
 
 public static class RegexValidations {
     public const string 

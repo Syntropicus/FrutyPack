@@ -1,157 +1,110 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FrutyPack.Data;
+using FrutyPack.Models;
+using FrutyPack.Services;
 using FrutyPack.Views;
 
 namespace FrutyPack.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    
+    private readonly AuthService? _authService;
+
     [ObservableProperty]
     private string _email = string.Empty;
-    
-    [ObservableProperty] 
-    private string _password  = string.Empty;
-    
+
+    [ObservableProperty]
+    private string _password = string.Empty;
+
     [ObservableProperty]
     private string _errorMessageEmail = string.Empty;
-    
+
     [ObservableProperty]
     private string _errorMessagePassword = string.Empty;
 
     [ObservableProperty]
+    private bool _isBusy;
+
+    [ObservableProperty]
     private object _currentView;
-    
+
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Fruit> FruitsList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
 
-    
     public MainViewModel()
     {
-        _currentView = this;
-        CurrentView = new MenuView();
+        _currentView = new LoginView();
     }
-    // [ COMANDOS PARA NAVEGAR ENTRE VENTANAS ]
-    [RelayCommand]
-    private void EnterMenu()
+
+    public MainViewModel(AuthService authService)
     {
-        bool isEmailEmpty = string.IsNullOrWhiteSpace(_email);
-        bool isPasswordEmpty = string.IsNullOrWhiteSpace(_password);
-        bool isInvalidEmail = !Regex.IsMatch(_email, RegexValidations.Email);
-        bool isInvalidPassword = !Regex.IsMatch(_password, RegexValidations.Password);
-        bool isNotFound;
-        
-        bool isSomethingWrong = isEmailEmpty || isPasswordEmpty || isInvalidEmail || isInvalidPassword;
-        
-        ErrorMessageEmail = string.Empty;
-        ErrorMessagePassword = string.Empty;
-        
-        if (isInvalidEmail) { ErrorMessageEmail = "Ingresa un Email válido.";}
-        if (isInvalidPassword) { ErrorMessagePassword = "Ingresa un Password válido.";}
-        
-        if (isEmailEmpty) { ErrorMessageEmail = "Ingresa un Email no vacío.";}
-        if (isPasswordEmpty) { ErrorMessagePassword = "Ingresa un Password no vacío.";}
-        
-        if (isSomethingWrong) {return;}
-        
-        CurrentView = new MenuView();
-        
+        _authService = authService ?? throw new ArgumentNullException(nameof(authService));
+        _currentView = new LoginView();
     }
 
     [RelayCommand]
-    private void AccessUsers() {
-        bool admin = true;
-        
-        if (!admin) {
-            CurrentView = new UsersView();
+    private async Task EnterMenuAsync(CancellationToken cancellationToken = default)
+    {
+        ErrorMessageEmail = string.Empty;
+        ErrorMessagePassword = string.Empty;
+
+        string cleanEmail = Email.Trim();
+        bool isEmailEmpty = string.IsNullOrWhiteSpace(cleanEmail);
+        bool isPasswordEmpty = string.IsNullOrEmpty(Password);
+        bool isInvalidEmail = !isEmailEmpty && !Regex.IsMatch(cleanEmail, RegexValidations.Email);
+        bool isInvalidPassword = !isPasswordEmpty && !Regex.IsMatch(Password, RegexValidations.Password);
+
+        if (isEmailEmpty) ErrorMessageEmail = "Ingresa un Email no vacío.";
+        else if (isInvalidEmail) ErrorMessageEmail = "Ingresa un Email válido.";
+
+        if (isPasswordEmpty) ErrorMessagePassword = "Ingresa un Password no vacío.";
+        else if (isInvalidPassword) ErrorMessagePassword = "Ingresa un Password válido.";
+
+        if (!string.IsNullOrEmpty(ErrorMessageEmail) || !string.IsNullOrEmpty(ErrorMessagePassword))
+            return;
+
+        if (_authService is null)
+        {
+            ErrorMessagePassword = "Servicio de autenticación no inicializado.";
             return;
         }
-        UsersList.Clear();
-        AddUser(1, Email, Password, "Cachitopro", 0);
-        AddUser(2, Email, Password, "Cachitopro", 0);
-        AddUser(3, Email, Password, "Cachitopro", 0);
-        CurrentView = new UsersAdminView();
+
+        IsBusy = true;
+        try
+        {
+            bool authenticated = await _authService.AuthenticateAsync(cleanEmail, Password, cancellationToken);
+            if (!authenticated)
+            {
+                ErrorMessagePassword = "Correo o contraseña incorrectos.";
+                return;
+            }
+
+            Password = string.Empty;
+            CurrentView = new MenuView();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessagePassword = $"Error al validar acceso: {ex.Message}";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
-    
+
     [RelayCommand]
-    private void AccessTransactions() {
-        
-        TransactionsList.Clear();
-        AddTransaction(1, 1000.0f,
-            new DateOnly(2026,12,13),
-            new TimeOnly(2,23,10));
-        AddTransaction(1, -3299.0f,
-            new DateOnly(2026,12,13),
-            new TimeOnly(7,7,7));
-        CurrentView = new TransactionsView();
-    }
-    
+    private void AccessUsers() => CurrentView = new UsersAdminView();
+
     [RelayCommand]
-    private void AccessFruits() {
-        
-        FruitsList.Clear();
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        AddFruit(1, "Manzana", 10, 100.0f);
-        AddFruit(2, "Manzene", 32, 100.0f);
-        AddFruit(3, "Mandarina", 0, 200.0f);
-        CurrentView = new FruitsView();
-    }
-    
-    // [ MANEJO DE USUARIOS ]
-    public void AddUser(int id, string email, string password, string username, byte admin) {
-        UsersList.Add(new User() {
-            Id_Usuario = id,
-            Correo = email,
-            PasswordHash = password,
-            Usuario = username,
-            Administrador = admin
-        });
-    }
-    
-    // [ MANEJO DE FRUTAS ]
-    public void AddFruit(int id, string nombre, int existencias, float precio) {
-        FruitsList.Add(new Fruit() {
-            Id_Fruta = id,
-            Nombre_Fruta = nombre,
-            Existencias = existencias,
-            Precio_Caja = precio
-        });
-    }
-    
-    // [ MANEJO DE TRANSACCIONES ]
-    public void AddTransaction(int id, float dinero, DateOnly fecha, TimeOnly hora) {
-        TransactionsList.Add(new Transaction() {
-            Id_Transaccion = id,
-            Cantidad = dinero,
-            Fecha = fecha,
-            Hora = hora
-        });
-    }
+    private void AccessTransactions() => CurrentView = new TransactionsView();
+
+    [RelayCommand]
+    private void AccessFruits() => CurrentView = new FruitsView();
 }
