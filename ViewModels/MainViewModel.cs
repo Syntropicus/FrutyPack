@@ -41,6 +41,7 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel()
     {
         _currentView = new LoginView();
+        CurrentView = new MenuView();
     }
 
     public MainViewModel(AuthService authService)
@@ -107,4 +108,12 @@ public partial class MainViewModel : ViewModelBase
 
     [RelayCommand]
     private void AccessFruits() => CurrentView = new FruitsView();
+    
+    [RelayCommand]
+    private void AccessMail() => CurrentView = new MailView();
+
+    [RelayCommand]
+    private async Task SendMail(string msj) {
+        await MailSender.SendMessage(Email, msj);
+    }
 }
